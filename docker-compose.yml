@@ -1,0 +1,14 @@
+services:
+  iss-tracker:
+    build: .
+    container_name: iss-sstv-tracker
+    restart: unless-stopped
+    ports:
+      - "2830:5000"
+    environment:
+      - LAT=52.5200
+      - LON=13.4050
+      - MIN_ELEVATION=15
+      - TZ=Europe/Berlin
+    volumes:
+      - ./data:/app/data
