@@ -2,7 +2,7 @@
 
 A lightweight, Dockerized web dashboard for tracking International Space Station (ISS) passes, local weather forecasts, live ARISS station status, and upcoming SSTV events.
 
-🌐 **Live Demo:** [https://iss.016969.xyz](https://iss.016969.xyz)
+🌐 **Live Demo:** https://iss.016969.xyz
 
 ## ✨ Features
 - **Pass Predictions:** Calculates upcoming ISS passes using live CelesTrak TLE data (`72 hours`, `1 week`, or `2 weeks`).
@@ -15,12 +15,47 @@ A lightweight, Dockerized web dashboard for tracking International Space Station
 - **Calendar Export (`.ics`):** One-click `.ics` download for every pass.
 - **Locations & GPS:** Preset cities (Berlin, Warsaw, Paphos, London, New York, Fort St. John, Anchorage, Tokyo) plus browser GPS geolocation.
 - **Multi-Language UI:** Supports German (DE), English (EN), Polish (PL), and Greek (EL).
-- **Production-Ready:** Served with Gunicorn inside a slim Python 3.12 Docker container.
+- **Production-Ready:** Served with Gunicorn inside a slim Python 3.12 Docker container (multi-arch: `amd64` & `arm64`).
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Docker Hub)
 
+### Option 1: Docker Run (Fastest)
 ```bash
-git clone https://github.com/<DEIN-USERNAME>/iss-sstv-tracker.git
+docker run -d \
+  --name iss-sstv-tracker \
+  --restart unless-stopped \
+  -p 5000:5000 \
+  -e LAT=52.5200 \
+  -e LON=13.4050 \
+  -e MIN_ELEVATION=15 \
+  -e TZ=Europe/Berlin \
+  -v $(pwd)/data:/app/data \
+  <YOUR-DOCKERHUB-USERNAME>/iss-sstv-tracker:latest
+```
+
+### Option 2: Docker Compose
+Save this as `docker-compose.yml` and run `docker compose up -d`:
+
+```yaml
+services:
+  iss-tracker:
+    image: <YOUR-DOCKERHUB-USERNAME>/iss-sstv-tracker:latest
+    container_name: iss-sstv-tracker
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - LAT=52.5200
+      - LON=13.4050
+      - MIN_ELEVATION=15
+      - TZ=Europe/Berlin
+    volumes:
+      - ./data:/app/data
+```
+
+### Option 3: Build from Source
+```bash
+git clone [https://github.com/](https://github.com/)<DEIN-USERNAME>/iss-sstv-tracker.git
 cd iss-sstv-tracker
 docker compose up -d --build
 ```
@@ -31,7 +66,7 @@ The dashboard will be available at `http://localhost:5000`.
 
 ## ⚙️ Environment Variables
 
-You can customize defaults in `docker-compose.yml`:
+You can customize defaults in `docker-compose.yml` or via `-e` flags:
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
